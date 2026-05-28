@@ -391,6 +391,53 @@
             color: var(--primary-red);
             font-size: 1.1rem;
         }
+        /* --- БЛОК ДЛЯ ДВУХ ФОТОГРАФИЙ --- */
+        .photo-block {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .photo-item {
+            flex: 1 1 200px;
+            max-width: 400px;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .photo-item img:hover {
+            transform: scale(1.02);
+        }
+
+        .photo-block .caption {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Адаптация для мобильных */
+        @media (max-width: 768px) {
+            .photo-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            .photo-item {
+                max-width: 100%;
+            }
+        }
 
         /* --- АДАПТИВНОСТЬ --- */
         @media (max-width: 768px) {
@@ -505,11 +552,23 @@
             </p>
         </div>
 
-        <!-- БЛОК ДЛЯ ФОТОГРАФИИ -->
+        <!-- БЛОК ДЛЯ ДВУХ ФОТОГРАФИЙ -->
         <div class="photo-block">
-            <!-- Замените src на вашу фотографию процедуры/массажа (второе изображение) -->
-            <img src="https://s10.iimage.su/s/28/gAwZuMmxrHzMhvTR7hgjYRFaq4SaK0Fr9iUPklvBs.png" alt="Биоэнергетический массаж">
-            <p class="caption">Биоэнергетический массаж — безопасно и эффективно</p>
+            <div class="photo-gallery">
+                <div class="photo-item">
+                    <!-- ПЕРВОЕ ФОТО (портрет Елены) - замените src, если нужно -->
+                    <a href="#" target="_blank">
+                        <img src="https://s10.iimage.su/s/28/gRZ8OKXxEz577cmEu0FlDO6lShfWK0RJuqoJkFoSN.png" alt="Елена Кожевникова">
+                    </a>
+                </div>
+                <div class="photo-item">
+                    <!-- ВТОРОЕ ФОТО (процедура, массаж) - замените src на свою ссылку -->
+                    <a href="#" target="_blank">
+                        <img src="https://s10.iimage.su/s/28/gAkHgoBxRZT2Ep3tuuhWVH6PCfLyy6dvIDLzg2Mq3.png" alt="Биоэнергетический массаж">
+                    </a>
+                </div>
+            </div>
+            <p class="caption">Наши процедуры — безопасно и эффективно</p>
         </div>
 
         <!-- БЛОК АКЦИИ (ДЕНЬ ЗДОРОВЬЯ) С КНОПКАМИ И QR -->
