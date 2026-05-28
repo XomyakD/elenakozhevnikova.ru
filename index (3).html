@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елена Кожевникова - Меридиан терапия | Екатеринбург</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- СБРОС И БАЗОВЫЕ СТИЛИ --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fff9e6;
+            color: #333;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- ЦВЕТА И ПЕРЕМЕННЫЕ --- */
+        :root {
+            --primary-gold: #ffc107;
+            --primary-orange: #ffb300;
+            --primary-red: #b71c1c;
+            --dark-gold: #e6a800;
+            --text-dark: #212121;
+        }
+
+        /* --- ХЕДЕР --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+            padding: 30px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-left h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            text-shadow: 2px 2px 0 rgba(255,215,0,0.5);
+        }
+
+        .header-left .subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #4a3000;
+            margin-top: 5px;
+        }
+
+        .header-left .city-accent {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            background: rgba(255,255,255,0.3);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        .header-phone {
+            background: var(--primary-red);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            text-decoration: none;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .header-phone:hover {
+            background: #8e0000;
+            transform: scale(1.05);
+        }
+
+        /* --- СЕКЦИЯ О СПЕЦИАЛИСТЕ --- */
+        .section {
+            padding: 60px 0;
+        }
+
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-img {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+
+        .about-img img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .about-text {
+            flex: 2 1 400px;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-gold);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #333;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        /* --- БЛОК ПРЕИМУЩЕСТВ (ЭФФЕКТОВ) --- */
+        .benefits {
+            background: #faeed1;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .benefits h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-red);
+        }
+
+        .grid-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 12px 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .benefit-item .icon {
+            color: #43a047;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .benefit-item .text {
+            font-weight: 500;
+        }
+
+        /* --- БЛОК ПРОЦЕДУРЫ (ДЛИННОЕ ОПИСАНИЕ) --- */
+        .procedure-desc {
+            background: #fff;
+            border-left: 5px solid var(--primary-gold);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .procedure-desc p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .procedure-desc strong {
+            color: var(--primary-red);
+        }
+
+        /* --- БЛОК ДЛЯ ФОТОГРАФИИ --- */
+        .photo-block {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .photo-block img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .photo-block .caption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* --- АКЦИЯ / ДЕНЬ ЗДОРОВЬЯ --- */
+        .action-block {
+            background: var(--primary-gold);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 10px 20px rgba(255,193,7,0.4);
+        }
+
+        .action-block h2 {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .action-block .date {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #212121;
+            margin: 10px 0;
+        }
+
+        .action-block .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-red);
+            background: white;
+            display: inline-block;
+            padding: 10px 40px;
+            border-radius: 50px;
+            margin: 20px 0;
+            box-shadow: 0 5px 0 #b71c1c;
+        }
+
+        .action-block .sub {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .action-block .city-emphasis {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            background: white;
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* --- БЛОК АДРЕСА --- */
+        .address-block {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .address-block .address-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .address-block .map-link {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--primary-gold);
+            color: #212121;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .address-block .map-link:hover {
+            background: var(--dark-gold);
+        }
+
+        /* --- КНОПКИ МЕССЕНДЖЕРОВ + QR ВК --- */
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            color: white;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .btn-wa {
+            background: #9bc4eb;
+        }
+
+        .btn-tg {
+            background: #0088cc;
+        }
+
+        .btn-wa:hover {
+            background: #88aacb;
+        }
+        .btn-tg:hover {
+            background: #0077aa;
+        }
+
+        .qr-block {
+            display: inline-block;
+            margin-top: 15px;
+            border: 2px dashed #888;
+            border-radius: 15px;
+            padding: 10px;
+            background: white;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-size: 0.8rem;
+            color: #333;
+        }
+
+        .qr-block img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        }
+
+        .qr-placeholder {
+            color: #999;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        /* --- ФУТЕР --- */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .footer .city {
+            font-weight: 700;
+            color: var(--primary-red);
+            font-size: 1.1rem;
+        }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-left h1 {
+                font-size: 2rem;
+            }
+            .header-phone {
+                font-size: 1.2rem;
+                padding: 10px 20px;
+            }
+            .action-block {
+                padding: 30px 20px;
+            }
+            .action-block h2 {
+                font-size: 1.8rem;
+            }
+            .action-block .price {
+                font-size: 2.2rem;
+                padding: 10px 20px;
+            }
+            .grid-benefits {
+                grid-template-columns: 1fr;
+            }
+            .about {
+                flex-direction: column;
+            }
+            .qr-block {
+                width: 140px;
+                height: 140px;
+            }
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .social-btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ХЕДЕР -->
+    <header>
+        <div class="container header-content">
+            <div class="header-left">
+                <h1>Елена Кожевникова</h1>
+                <p class="subtitle">Специалист по биоэнергорегуляции и  Традиционной Китайской Медицине</p>
+                <!-- АКЦЕНТ: ЕКАТЕРИНБУРГ + АДРЕС -->
+                <div class="city-accent">📍 Екатеринбург, ул. Хохрякова, 75</div>
+            </div>
+            <a href="tel:+79146352052" class="header-phone">📞 Запись +7 (914) 635-20-52</a>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="container">
+        <!-- БЛОК О СПЕЦИАЛИСТЕ -->
+        <section class="section">
+            <div class="about">
+                <div class="about-img">
+                    <!-- Вставьте портрет Елены (ваша ссылка) -->
+                    <img src="https://s10.iimage.su/s/28/th_gaVRxlWxiSmfWJI6L01kJzRHJhWbEMUisQw6AKaru.png" alt="Елена Кожевникова">
+                </div>
+                <div class="about-text">
+                    <h2>Биоэнергорегуляция и здоровье</h2>
+                    <p>
+                        Приглашаю вас на сеансы <strong>биоэнергорегуляции</strong> для улучшения общего состояния организма.
+                        <br><br>
+                        <span class="badge">🔬 БЭМ</span> 
+                        <span class="badge">💆 Омоложение</span>
+                        <span class="badge">🦴 Без таблеток</span>
+                        <span class="badge">💉 Без уколов</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Преимущества (список с картинки) -->
+            <div class="benefits">
+                <h3>⭐ Эффекты от процедуры БЭМ</h3>
+                <div class="grid-benefits">
+                    <div class="benefit-item"><span class="icon">✓</span><span class="text">Коррекция фигуры, избавление от лишнего веса, похудение живота</span></div>
+                    <div class="benefit-item"><span class="icon">✓</span><span class="text">Коррекция перекосов, ассиметрий в теле</span></div>
+                    <div class="benefit-item"><span class="icon">✓</span><span class="text">Коррекция сколиоза</span></div>
+                    <div class="benefit-item"><span class="icon">✓</span><span class="text">Уменьшение отеков</span></div>
+                    <div class="benefit-item"><span class="icon">✓</span><span class="text">Снятие боли разной локализации</span></div>
+                    <div class="benefit-item"><span class="icon">✓</span><span class="text">Омоложение лица и тела</span></div>
+                    <div class="benefit-item"><span class="icon">✓</span><span class="text">Восстановление баланса энергии</span></div>
+                    <div class="benefit-item"><span class="icon">✓</span><span class="text">Улучшение кровообращения</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПОДРОБНОЕ ОПИСАНИЕ БЭМ -->
+        <div class="procedure-desc">
+            <p>
+                <strong>БЭМ</strong> — эффективно поможет улучшить общее состояние организма, 
+                отрегулировать работу системы внутренней секреции, улучшить качество сна, 
+                улучшить состояние позвоночника, повысить половую функцию, замедлить процессы старения 
+                и получить косметический эффект. 
+            </p>
+            <p>
+                Использование аппарата позволяет наладить микроциркуляцию крови, провести профилактику заболеваний, 
+                восстановить энергетический баланс внутренних органов. 
+                <strong>Данный способ не требует таблеток и уколов, он безболезненный и безопасный.</strong>
+            </p>
+        </div>
+
+        <!-- БЛОК ДЛЯ ФОТОГРАФИИ -->
+        <div class="photo-block">
+            <!-- Замените src на вашу фотографию процедуры/массажа (второе изображение) -->
+            <img src="https://s10.iimage.su/s/28/gAwZuMmxrHzMhvTR7hgjYRFaq4SaK0Fr9iUPklvBs.png" alt="Биоэнергетический массаж">
+            <p class="caption">Биоэнергетический массаж — безопасно и эффективно</p>
+        </div>
+
+        <!-- БЛОК АКЦИИ (ДЕНЬ ЗДОРОВЬЯ) С КНОПКАМИ И QR -->
+        <section class="section">
+            <div class="action-block">
+                <h2>ПРИГЛАШАЮ на ДЕНЬ ЗДОРОВЬЯ</h2>
+                <div class="date">📅 Только 1 июня</div>
+                <div class="sub">Для клиентов, кто не пробовал такой сеанс:</div>
+                <div class="price">1000 ₽</div>
+                <p style="font-size:1.2rem; margin-top:10px;">
+                    Успейте записаться! <br>
+                </p>
+                <!-- АКЦЕНТ: ЕКАТЕРИНБУРГ В АКЦИИ -->
+                <div class="city-emphasis">⚡ Только в Екатеринбурге!</div>
+                
+                <!-- АДРЕС В БЛОКЕ АКЦИИ -->
+                <div class="address-block" style="background:rgba(255,255,255,0.8); margin:15px auto; max-width:500px;">
+                    <div class="address-text">📍 ул. Хохрякова, 75</div>
+                    <a href="https://yandex.ru/maps/?text=Екатеринбург,+Хохрякова+75" target="_blank" class="map-link">🗺️ Открыть на карте</a>
+                </div>
+
+                <!-- КНОПКИ WA И TG -->
+                <div class="social-buttons">
+                    <a href="https://max.ru/u/f9LHodD0cOLMxawwzE1I1IuxlhctzfMgfq71AErqiN_t2ZieD7U2hz6cq_o" target="_blank" class="social-btn btn-wa">
+                        📱 Написать в MAX
+                    </a>
+                    <a href="https://t.me/Elena_Kozhevnikova14" target="_blank" class="social-btn btn-tg">
+                        ✈️ Написать в Telegram
+                    </a>
+                </div>
+
+                <!-- МЕСТО ДЛЯ QR-КОДА ВК -->
+                <div class="qr-block">
+                    <a href="https://vk.com/elenasb14" target="_blank">
+                        <img src="https://s10.iimage.su/s/28/gCVX2rwxyU28q163LG1KdhTICIpytUhIEL2sflrfp.png" alt="QR-код ВКонтакте">
+                    </a>
+                    <span class="qr-placeholder">ВКонтакте</span>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <a href="tel:+79146352052" style="background:#212121; color:white; display:inline-block; padding:10px 30px; border-radius:50px; text-decoration:none; font-weight:bold;">📞 Позвонить +7 (914) 635-20-52</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФУТЕР -->
+        <footer class="footer">
+            <p>© Елена Кожевникова. Меридиан терапия &amp; Биоэнергорегуляция.</p>
+            <p><span class="city">📍 г. Екатеринбург, ул. Хохрякова, 75</span> (по предварительной записи)</p>
+        </footer>
+    </div>
+</body>
+</html>
